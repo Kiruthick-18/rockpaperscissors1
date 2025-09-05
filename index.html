@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock-Paper-Scissors</title> 
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body{
+            background-color: black;
+        }
+        .text{
+            color: yellow;
+            text-align: center;
+            font-family: 'Tahoma', Geneva, Verdana, sans-serif;
+        }
+        .te{
+            border: 1px solid rgb(19, 208, 233);
+        }
+        .tex1{
+            color: rgb(233, 75, 136);
+            text-align: center;
+        }
+        p{
+            color: white;
+        }
+        script{
+          color: white;
+        }
+       
+       /* Mobile */
+        @media (max-width: 480px) {
+            p{
+                margin-left: 100px;
+            }
+            .reset-score-button{
+                background-color: yellow;
+                color: black;
+                border: none;
+                margin-left: 100px;
+            }
+        .rock{
+        width: 50px;
+        height: 50px;
+        }
+        .rock-button,.paper-button,.scissor-button{
+           background-color: transparent;
+            width: 100px;
+            height: 100px;
+            border: 3px solid white;
+            border-radius: 50px;
+            margin-right: 2px;
+            margin-left: 20px;
+            
+        } .text,.tex1{
+            font-size: 17px;
+        }
+        .text{
+            margin-right: 5px;
+        }
+   .tex1{
+    margin-bottom: 20px;
+    margin-right: 5px;
+   }
+        }
+
+        /* Tablet */
+        @media (min-width: 768px) and (max-width: 1024px) {
+                 .rock{
+            width: 80px;
+            height: 80px;
+        }
+        .rock-button,.paper-button,.scissor-button{
+            background-color: transparent;
+            width: 160px;
+            height: 160px;
+            border: 3px solid white;
+            border-radius: 80px;
+            margin-right: 1px;
+            margin-left: 50px;
+            margin-top: 30px;
+        }
+
+        }
+
+        /* Laptop */
+        @media (min-width: 1025px) and (max-width: 1280px) {
+             .rock{
+            width: 100px;
+            height: 100px;
+        }
+        .rock-button,.paper-button,.scissor-button{
+            background-color: transparent;
+            width: 200px;
+            height: 200px;
+            border: 3px solid white;
+            border-radius: 100px;
+            margin-right: 25px;
+        } .rock-button{
+            margin-left: 330px;
+        }
+
+        }
+
+        /* Desktop */
+        @media (min-width: 1281px) {
+
+         .rock{
+            width: 100px;
+            height: 100px;
+            
+         }
+        .rock-button,.paper-button,.scissor-button{
+            background-color: transparent;
+            width: 200px;
+            height: 200px;
+            border: 3px solid white;
+            border-radius: 100px;
+            margin-right: 25px;
+        } .rock-button{
+            margin-left: 330px;
+        }
+    }
+
+    #score-board {
+  color: yellow;
+  font-size: 18px;
+  margin-top: 20px;
+ 
+}
+#result, #choices {
+  color: white;
+  font-size: 20px;
+  margin-top: 20px;
+   margin-left: 5px;
+}
+
+
+
+    </style>
+</head>
+<body>
+  <h1 class="text">Welcome to the Game!!</h1>
+  <hr class="te"> 
+
+  <h1 class="tex1">Rock Paper Scissors</h1>
+  <button class="rock-button" onclick="play('rock')"><img  class="rock" src="rock-emoji.png"></button>
+  <button class="paper-button" onclick="play('paper')"><img  class="rock" src="paper-emoji.png"></button>
+   <button class="scissor-button" onclick="play('scissors')"><img  class="rock" src="scissors-emoji.png"></button>
+ <div id="choices"></div>
+ <div id="result"></div>
+ <div id="score-board">
+  You: <span id="user-score">0</span> | Computer: <span id="computer-score">0</span>
+ </div>
+
+<br> <br>
+<button class="reset-score-button " onclick="resetGame()"> Reset Score </button>
+     
+<script>
+   let userScore = 0;
+   let computerScore =0;
+   function play(userChoice){
+    const choices = ['rock','paper','scissors'];
+  const images = {
+  'rock': 'rock-emoji.png',
+  'paper': 'paper-emoji.png',
+  'scissors': 'scissors-emoji.png'
+};
+
+    const  computerChoice = choices[Math.floor(Math.random()*3)];
+    let result='';
+    if(userChoice === computerChoice){
+      result="It' A Draw";
+    } else if(
+      (userChoice == 'rock' && computerChoice =='scissors') ||
+      (userChoice == 'paper' && computerChoice =='rock')  ||
+      (userChoice == 'scissors' && computerChoice == 'paper' )
+    ) {
+      result="You won";
+      userScore++;
+    } else{
+      result= "You Lose!";
+      computerScore++;
+    }
+    document.getElementById('choices').innerHTML=`You chose : <img src="${images[userChoice]}" class="rock"> <strong>${userChoice}</strong> <br> <br>
+    Computer chose: <img src="${images[computerChoice]}" class="rock"> <strong>${computerChoice}</strong>`;
+    document.getElementById('result').textContent=result;
+    document.getElementById('user-score').textContent = userScore;
+    document.getElementById('computer-score').textContent = computerScore;
+   }
+   function resetGame() {
+      userScore = 0;
+      computerScore = 0;
+      document.getElementById('user-score').textContent = 0;
+      document.getElementById('computer-score').textContent = 0;
+      document.getElementById('result').textContent = '';
+      document.getElementById('choices').textContent = '';
+    }
+</script>
+  
+</body>
+</html>
